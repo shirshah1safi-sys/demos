@@ -1,32 +1,56 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Website concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#f5f5f5;line-height:1.6}
-.demo{background:#000;color:#bbb;font-size:12px;text-align:center;padding:6px}
-nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(0,0,0,.45);backdrop-filter:blur(12px)}
-nav b{font-size:18px} nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:15px;opacity:.85}
-.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,var(--c1),transparent 40%),radial-gradient(circle at 70% 60%,var(--c2),transparent 45%);opacity:.55;animation:spin 24s linear infinite;z-index:0}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hero *{position:relative;z-index:1}
-.icon{font-size:64px;animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-12px)}}
-h1{font-size:clamp(38px,7vw,82px);line-height:1.05;margin:18px 0;letter-spacing:-1px}
-.hero p{font-size:clamp(17px,2.2vw,22px);max-width:620px;opacity:.9}
-.btn{display:inline-block;margin-top:30px;padding:16px 34px;border-radius:40px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
-.btn:hover{transform:translateY(-3px) scale(1.03)}
-section{padding:90px 6vw} h2{font-size:clamp(28px,4vw,44px);margin-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-6px);border-color:var(--c1)}
-.card span{font-size:40px} .card h3{margin:14px 0 8px;font-size:21px} .card p{opacity:.8}
-.contact{background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:30px;margin:0 6vw 90px;padding:60px 6vw;text-align:center}
-.contact h2{margin-bottom:14px} .contact a{color:#fff;font-size:clamp(24px,4vw,38px);font-weight:800;text-decoration:none}
-.contact p{margin-top:10px;opacity:.95}
-footer{text-align:center;padding:30px;opacity:.6;font-size:14px}
-.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease} .reveal.on{opacity:1;transform:none}
-@media(max-width:600px){nav a{display:none}}
+:root{--c1:#e85d04;--c2:#9d0208;--bg:#0f0f12;--fg:#f5f5f5;--muted:rgba(245,245,245,.7);--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
+.light{--bg:#faf8f5;--fg:#1b1b1f;--muted:rgba(27,27,31,.65);--card:#fff;--line:rgba(0,0,0,.08)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.serif h1,.serif h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.5px}
+a{color:inherit}
+.demo{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-size:13px;text-align:center;padding:8px 12px;font-weight:500}
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav b{font-size:19px;font-weight:800;letter-spacing:-.3px}
+nav .links a{text-decoration:none;margin-left:26px;font-size:15px;color:var(--muted);font-weight:500}
+nav .call{background:var(--fg);color:var(--bg)!important;padding:10px 18px;border-radius:30px}
+.hero{position:relative;min-height:86vh;display:grid;align-items:center;padding:60px 6vw;overflow:hidden}
+.hero .blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
+.hero .b1{background:var(--c1);top:-25vmax;right:-15vmax}.hero .b2{background:var(--c2);bottom:-30vmax;left:-20vmax;animation-delay:-9s}
+@keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.1)}}
+.hero-in{position:relative;z-index:2;max-width:820px}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:8px 16px;border-radius:30px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
+h1{font-size:clamp(44px,8vw,96px);line-height:1;margin:26px 0 22px;font-weight:800;letter-spacing:-2px}
+h1 span{background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(18px,2.2vw,23px);color:var(--muted);max-width:600px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 32px;border-radius:50px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn.main{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 14px 40px -10px var(--c1)}
+.btn.ghost{border:1.5px solid var(--line);background:var(--card)}
+.btn:hover{transform:translateY(-3px)}
+.strip{display:flex;gap:6vw;flex-wrap:wrap;padding:34px 6vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{font-size:15px;color:var(--muted)}.strip b{display:block;font-size:20px;color:var(--fg)}
+section{padding:110px 6vw}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:13px;font-weight:700;color:var(--c1)}
+h2{font-size:clamp(32px,4.5vw,54px);line-height:1.1;margin:12px 0 50px;max-width:760px;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px;transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-8px);border-color:var(--c1);box-shadow:0 30px 60px -30px var(--c1)}
+.card .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 25%,transparent),color-mix(in srgb,var(--c2) 25%,transparent))}
+.card h3{margin:22px 0 8px;font-size:22px}.card p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.visual{aspect-ratio:4/5;border-radius:30px;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:120px;position:relative;overflow:hidden}
+.visual:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 50%)}
+.list{list-style:none;margin-top:10px}.list li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;display:flex;gap:14px}
+.list li:before{content:"✓";color:var(--c1);font-weight:800}
+.contact{margin:0 6vw 110px;border-radius:36px;padding:80px 6vw;text-align:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;position:relative;overflow:hidden}
+.contact h2{margin:0 auto 18px}.contact .big{font-size:clamp(28px,5vw,50px);font-weight:800;text-decoration:none;color:#fff}
+.contact p{opacity:.9;margin-top:12px}
+footer{text-align:center;padding:36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:50px;padding:15px 22px;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -8px var(--c2)}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
+@media(max-width:800px){nav .links a:not(.call){display:none}.split{grid-template-columns:1fr}.visual{aspect-ratio:16/10;font-size:90px}.fab{display:block}section{padding:80px 6vw}}
 </style></head><body><div id="app"></div>
 <script>
 const S={"food": {"c1": "#e85d04", "c2": "#9d0208", "bg": "#1a0f0a", "icon": "🍽️", "tag": "Fresh food, made right here in {city}.", "cta": "See the menu", "services": [["🔥", "Made to order", "Every plate cooked fresh when you order."], ["🥡", "Takeout & pickup", "Call ahead and grab it on your way."], ["🎉", "Groups & events", "Ask us about larger orders and catering."]]}, "beauty": {"c1": "#d4a5a5", "c2": "#9a6b8f", "bg": "#1b1418", "icon": "✨", "tag": "Look and feel your best in {city}.", "cta": "Book an appointment", "services": [["💇", "Hair & styling", "Cuts, color and styling by our team."], ["💅", "Nails & care", "Relax while we take care of the details."], ["🌿", "Treatments", "Ask about treatments that fit you."]]}, "auto": {"c1": "#ffb703", "c2": "#fb8500", "bg": "#0d1117", "icon": "🔧", "tag": "Honest car service in {city}.", "cta": "Get a quote", "services": [["🛠️", "Repairs", "From small fixes to bigger jobs."], ["🚗", "Maintenance", "Keep your car running smoothly."], ["📞", "Quick quotes", "Call us and we'll tell you what it costs."]]}, "legal": {"c1": "#c9a227", "c2": "#1d3557", "bg": "#0b1320", "icon": "⚖️", "tag": "Clear advice when it matters, in {city}.", "cta": "Request a consultation", "services": [["📋", "Consultations", "Talk through your situation with us."], ["🤝", "Personal service", "You work directly with our team."], ["📍", "Local", "Based in {city}, {state}."]]}, "home": {"c1": "#2a9d8f", "c2": "#264653", "bg": "#0c1a1c", "icon": "🏠", "tag": "Find your place in {city}.", "cta": "Contact us", "services": [["🔑", "Buying", "Find the right home for you."], ["🏷️", "Selling", "Get your property in front of buyers."], ["🗺️", "Local knowledge", "We know {city} and the area."]]}, "trades": {"c1": "#f77f00", "c2": "#d62828", "bg": "#121212", "icon": "🏗️", "tag": "Quality work for homes and businesses in {city}.", "cta": "Get a free estimate", "services": [["🧰", "Repairs", "Fast help when something breaks."], ["🏠", "New projects", "Planned and done properly."], ["📞", "Free estimates", "Call us to talk about your project."]]}, "health": {"c1": "#48cae4", "c2": "#0077b6", "bg": "#06141b", "icon": "🩺", "tag": "Caring, local care in {city}.", "cta": "Book a visit", "services": [["❤️", "Check-ups", "Regular care to stay healthy."], ["🩹", "Treatment", "Help when something is wrong."], ["📅", "Easy booking", "Call us to set up a visit."]]}, "fitness": {"c1": "#80ed99", "c2": "#38a3a5", "bg": "#0b1a14", "icon": "💪", "tag": "Get stronger in {city}.", "cta": "Start today", "services": [["🏋️", "Training", "Equipment and space to train your way."], ["👥", "Community", "Train with people who push you."], ["🕒", "Flexible", "Ask about hours and memberships."]]}, "shop": {"c1": "#9b5de5", "c2": "#f15bb5", "bg": "#140f1f", "icon": "🛍️", "tag": "Your local favorite in {city}.", "cta": "Visit us", "services": [["⭐", "Selection", "Come in and see what we have."], ["🤝", "Personal help", "We help you find the right thing."], ["📍", "Local", "Right here in {city}, {state}."]]}};
@@ -35,20 +59,36 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const parts=location.pathname.split("/").filter(Boolean);
 const slug=parts[parts.length-1]||"";
 const base="/"+parts[0]+"/";
-fetch(base+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+function render(d){
  const st=S[d.style]||S.shop, f=t=>t.replace(/{city}/g,d.city).replace(/{state}/g,d.state);
- const r=document.documentElement.style;r.setProperty("--c1",st.c1);r.setProperty("--c2",st.c2);r.setProperty("--bg",st.bg);
+ const h=[...slug].reduce((a,c)=>a+c.charCodeAt(0),0);
+ const light=["beauty","legal","health","home"].includes(d.style)?h%3!==0:h%3===0;
+ const serif=["beauty","legal","food","home"].includes(d.style);
+ document.body.className=(light?"light ":"")+(serif?"serif":"");
+ const r=document.documentElement.style;r.setProperty("--c1",st.c1);r.setProperty("--c2",st.c2);
+ if(!light)r.setProperty("--bg",st.bg);
  document.title=d.name+" | "+d.city+", "+d.state;
- const cards=st.services.map(([i,t,x])=>`<div class="card reveal"><span>${i}</span><h3>${esc(t)}</h3><p>${esc(f(x))}</p></div>`).join("");
- const ph=d.phone?`<a href="tel:${d.phone.replace(/[^0-9+]/g,"")}">${esc(d.phone)}</a>`:`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;
- app.innerHTML=`<div class="demo">Concept design for ${esc(d.name)} by ${esc(YOU)}. Not the official website.</div>
-<nav><b>${esc(d.name)}</b><div><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
-<header class="hero"><div class="icon">${st.icon}</div><h1>${esc(d.name)}</h1><p>${esc(f(st.tag))}</p><div><a class="btn" href="#contact">${esc(st.cta)}</a></div></header>
-<section id="services"><h2 class="reveal">What we offer</h2><div class="grid">${cards}</div></section>
-<section class="reveal"><h2>Local ${esc(d.kind)} in ${esc(d.city)}</h2><p style="max-width:700px;font-size:19px;opacity:.85">${esc(d.name)} serves customers in ${esc(d.city)}, ${esc(d.state)}. Stop by or give us a call. We're happy to help.</p></section>
-<div class="contact reveal" id="contact"><h2>Get in touch</h2>${ph}<p>${esc(d.address)}</p></div>
-<footer>© ${esc(d.name)} · ${esc(d.city)}, ${esc(d.state)}</footer>`;
- const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("on")),{threshold:.15});
+ const tel=d.phone?d.phone.replace(/[^0-9+]/g,""):"";
+ const callHref=tel?"tel:"+tel:"mailto:"+d.email;
+ const words=d.name.split(" "), last=words.pop();
+ const cards=st.services.map(([i,t,x])=>`<div class="card reveal"><div class="ic">${i}</div><h3>${esc(t)}</h3><p>${esc(f(x))}</p></div>`).join("");
+ app.innerHTML=`<div class="demo">✨ Free concept design for ${esc(d.name)} by ${esc(YOU)} · Just an example — any style, colors &amp; photos possible</div>
+<nav><b>${esc(d.name)}</b><div class="links"><a href="#services">Services</a><a href="#about">About</a><a class="call" href="${callHref}">${tel?"Call now":"Contact"}</a></div></nav>
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="hero-in">
+<div class="tag"><i></i> Serving ${esc(d.city)}, ${esc(d.state)}</div>
+<h1>${esc(words.join(" "))} <span>${esc(last)}</span></h1><p>${esc(f(st.tag))}</p>
+<div class="btns"><a class="btn main" href="${callHref}">${esc(st.cta)} →</a><a class="btn ghost" href="#services">Learn more</a></div></div></header>
+<div class="strip reveal"><div><b>${st.icon} Local</b>Based in ${esc(d.city)}</div><div><b>📞 Easy to reach</b>${esc(d.phone||d.email)}</div><div><b>📍 Find us</b>${esc(d.address)}</div></div>
+<section id="services"><div class="eyebrow reveal">What we do</div><h2 class="reveal">Everything you need, right here in ${esc(d.city)}.</h2><div class="grid">${cards}</div></section>
+<section id="about" class="split"><div class="reveal"><div class="eyebrow">Why ${esc(d.name)}</div><h2>A local ${esc(d.kind)} you can count on.</h2>
+<ul class="list"><li>Friendly, personal service</li><li>Right here in ${esc(d.city)}, ${esc(d.state)}</li><li>Easy to reach — just call or stop by</li></ul></div>
+<div class="visual reveal">${st.icon}</div></section>
+<div class="contact reveal" id="contact"><h2>Ready when you are.</h2>${tel?`<a class="big" href="tel:${tel}">${esc(d.phone)}</a>`:`<a class="big" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`}<p>${esc(d.address)}</p></div>
+<footer>© ${esc(d.name)} · ${esc(d.city)}, ${esc(d.state)} · Concept by ${esc(YOU)}</footer>
+<a class="fab" href="${callHref}">📞 ${tel?"Call":"Contact"}</a>`;
+ const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("on")),{threshold:.12});
  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
-}).catch(()=>{app.innerHTML='<section><h2>Web design by '+esc(YOU)+'</h2><p>Modern websites for small businesses.</p></section>'});
+}
+fetch(base+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(render)
+.catch(()=>{app.innerHTML='<section><h2>Web design by '+esc(YOU)+'</h2><p>Modern websites for small businesses.</p></section>'});
 </script></body></html>
