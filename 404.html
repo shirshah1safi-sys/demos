@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#f5f5f5;line-height:1.6}
+.demo{background:#000;color:#bbb;font-size:12px;text-align:center;padding:6px}
+nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:16px 6vw;background:rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+nav b{font-size:18px} nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:15px;opacity:.85}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,var(--c1),transparent 40%),radial-gradient(circle at 70% 60%,var(--c2),transparent 45%);opacity:.55;animation:spin 24s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero *{position:relative;z-index:1}
+.icon{font-size:64px;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+h1{font-size:clamp(38px,7vw,82px);line-height:1.05;margin:18px 0;letter-spacing:-1px}
+.hero p{font-size:clamp(17px,2.2vw,22px);max-width:620px;opacity:.9}
+.btn{display:inline-block;margin-top:30px;padding:16px 34px;border-radius:40px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+section{padding:90px 6vw} h2{font-size:clamp(28px,4vw,44px);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--c1)}
+.card span{font-size:40px} .card h3{margin:14px 0 8px;font-size:21px} .card p{opacity:.8}
+.contact{background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:30px;margin:0 6vw 90px;padding:60px 6vw;text-align:center}
+.contact h2{margin-bottom:14px} .contact a{color:#fff;font-size:clamp(24px,4vw,38px);font-weight:800;text-decoration:none}
+.contact p{margin-top:10px;opacity:.95}
+footer{text-align:center;padding:30px;opacity:.6;font-size:14px}
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease} .reveal.on{opacity:1;transform:none}
+@media(max-width:600px){nav a{display:none}}
+</style></head><body><div id="app"></div>
+<script>
+const S={"food": {"c1": "#e85d04", "c2": "#9d0208", "bg": "#1a0f0a", "icon": "🍽️", "tag": "Fresh food, made right here in {city}.", "cta": "See the menu", "services": [["🔥", "Made to order", "Every plate cooked fresh when you order."], ["🥡", "Takeout & pickup", "Call ahead and grab it on your way."], ["🎉", "Groups & events", "Ask us about larger orders and catering."]]}, "beauty": {"c1": "#d4a5a5", "c2": "#9a6b8f", "bg": "#1b1418", "icon": "✨", "tag": "Look and feel your best in {city}.", "cta": "Book an appointment", "services": [["💇", "Hair & styling", "Cuts, color and styling by our team."], ["💅", "Nails & care", "Relax while we take care of the details."], ["🌿", "Treatments", "Ask about treatments that fit you."]]}, "auto": {"c1": "#ffb703", "c2": "#fb8500", "bg": "#0d1117", "icon": "🔧", "tag": "Honest car service in {city}.", "cta": "Get a quote", "services": [["🛠️", "Repairs", "From small fixes to bigger jobs."], ["🚗", "Maintenance", "Keep your car running smoothly."], ["📞", "Quick quotes", "Call us and we'll tell you what it costs."]]}, "legal": {"c1": "#c9a227", "c2": "#1d3557", "bg": "#0b1320", "icon": "⚖️", "tag": "Clear advice when it matters, in {city}.", "cta": "Request a consultation", "services": [["📋", "Consultations", "Talk through your situation with us."], ["🤝", "Personal service", "You work directly with our team."], ["📍", "Local", "Based in {city}, {state}."]]}, "home": {"c1": "#2a9d8f", "c2": "#264653", "bg": "#0c1a1c", "icon": "🏠", "tag": "Find your place in {city}.", "cta": "Contact us", "services": [["🔑", "Buying", "Find the right home for you."], ["🏷️", "Selling", "Get your property in front of buyers."], ["🗺️", "Local knowledge", "We know {city} and the area."]]}, "trades": {"c1": "#f77f00", "c2": "#d62828", "bg": "#121212", "icon": "🏗️", "tag": "Quality work for homes and businesses in {city}.", "cta": "Get a free estimate", "services": [["🧰", "Repairs", "Fast help when something breaks."], ["🏠", "New projects", "Planned and done properly."], ["📞", "Free estimates", "Call us to talk about your project."]]}, "health": {"c1": "#48cae4", "c2": "#0077b6", "bg": "#06141b", "icon": "🩺", "tag": "Caring, local care in {city}.", "cta": "Book a visit", "services": [["❤️", "Check-ups", "Regular care to stay healthy."], ["🩹", "Treatment", "Help when something is wrong."], ["📅", "Easy booking", "Call us to set up a visit."]]}, "fitness": {"c1": "#80ed99", "c2": "#38a3a5", "bg": "#0b1a14", "icon": "💪", "tag": "Get stronger in {city}.", "cta": "Start today", "services": [["🏋️", "Training", "Equipment and space to train your way."], ["👥", "Community", "Train with people who push you."], ["🕒", "Flexible", "Ask about hours and memberships."]]}, "shop": {"c1": "#9b5de5", "c2": "#f15bb5", "bg": "#140f1f", "icon": "🛍️", "tag": "Your local favorite in {city}.", "cta": "Visit us", "services": [["⭐", "Selection", "Come in and see what we have."], ["🤝", "Personal help", "We help you find the right thing."], ["📍", "Local", "Right here in {city}, {state}."]]}};
+const YOU="Shirshah Safi";
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const parts=location.pathname.split("/").filter(Boolean);
+const slug=parts[parts.length-1]||"";
+const base="/"+parts[0]+"/";
+fetch(base+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const st=S[d.style]||S.shop, f=t=>t.replace(/{city}/g,d.city).replace(/{state}/g,d.state);
+ const r=document.documentElement.style;r.setProperty("--c1",st.c1);r.setProperty("--c2",st.c2);r.setProperty("--bg",st.bg);
+ document.title=d.name+" | "+d.city+", "+d.state;
+ const cards=st.services.map(([i,t,x])=>`<div class="card reveal"><span>${i}</span><h3>${esc(t)}</h3><p>${esc(f(x))}</p></div>`).join("");
+ const ph=d.phone?`<a href="tel:${d.phone.replace(/[^0-9+]/g,"")}">${esc(d.phone)}</a>`:`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`;
+ app.innerHTML=`<div class="demo">Concept design for ${esc(d.name)} by ${esc(YOU)}. Not the official website.</div>
+<nav><b>${esc(d.name)}</b><div><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+<header class="hero"><div class="icon">${st.icon}</div><h1>${esc(d.name)}</h1><p>${esc(f(st.tag))}</p><div><a class="btn" href="#contact">${esc(st.cta)}</a></div></header>
+<section id="services"><h2 class="reveal">What we offer</h2><div class="grid">${cards}</div></section>
+<section class="reveal"><h2>Local ${esc(d.kind)} in ${esc(d.city)}</h2><p style="max-width:700px;font-size:19px;opacity:.85">${esc(d.name)} serves customers in ${esc(d.city)}, ${esc(d.state)}. Stop by or give us a call. We're happy to help.</p></section>
+<div class="contact reveal" id="contact"><h2>Get in touch</h2>${ph}<p>${esc(d.address)}</p></div>
+<footer>© ${esc(d.name)} · ${esc(d.city)}, ${esc(d.state)}</footer>`;
+ const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("on")),{threshold:.15});
+ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}).catch(()=>{app.innerHTML='<section><h2>Web design by '+esc(YOU)+'</h2><p>Modern websites for small businesses.</p></section>'});
+</script></body></html>
