@@ -1,93 +1,91 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Website concept</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+<link id="gf" rel="stylesheet" href="">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--c1:#e85d04;--c2:#9d0208;--bg:#0f0f12;--fg:#f5f5f5;--muted:rgba(245,245,245,.7);--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1)}
-.light{--bg:#faf8f5;--fg:#1b1b1f;--muted:rgba(27,27,31,.65);--card:#fff;--line:rgba(0,0,0,.08)}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
-.serif h1,.serif h2{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.5px}
+:root{--bg:#fff;--ink:#111;--soft:rgba(0,0,0,.62);--accent:#000;--onaccent:#fff;--rule:rgba(0,0,0,.18);--hf:Georgia,serif;--bf:system-ui,sans-serif;--hw:700;--track:-.02em;--case:none}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--bf);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.demo{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff;font-size:13px;text-align:center;padding:8px 12px;font-weight:500}
-nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav b{font-size:19px;font-weight:800;letter-spacing:-.3px}
-nav .links a{text-decoration:none;margin-left:26px;font-size:15px;color:var(--muted);font-weight:500}
-nav .call{background:var(--fg);color:var(--bg)!important;padding:10px 18px;border-radius:30px}
-.hero{position:relative;min-height:86vh;display:grid;align-items:center;padding:60px 6vw;overflow:hidden}
-.hero .blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
-.hero .b1{background:var(--c1);top:-25vmax;right:-15vmax}.hero .b2{background:var(--c2);bottom:-30vmax;left:-20vmax;animation-delay:-9s}
-@keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.1)}}
-.hero-in{position:relative;z-index:2;max-width:820px}
-.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding:8px 16px;border-radius:30px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
-.tag i{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.2)}
-h1{font-size:clamp(44px,8vw,96px);line-height:1;margin:26px 0 22px;font-weight:800;letter-spacing:-2px}
-h1 span{background:linear-gradient(120deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(18px,2.2vw,23px);color:var(--muted);max-width:600px}
-.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 32px;border-radius:50px;font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.btn.main{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;box-shadow:0 14px 40px -10px var(--c1)}
-.btn.ghost{border:1.5px solid var(--line);background:var(--card)}
-.btn:hover{transform:translateY(-3px)}
-.strip{display:flex;gap:6vw;flex-wrap:wrap;padding:34px 6vw;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.strip div{font-size:15px;color:var(--muted)}.strip b{display:block;font-size:20px;color:var(--fg)}
-section{padding:110px 6vw}
-.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:13px;font-weight:700;color:var(--c1)}
-h2{font-size:clamp(32px,4.5vw,54px);line-height:1.1;margin:12px 0 50px;max-width:760px;letter-spacing:-1px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px;transition:transform .35s,border-color .35s,box-shadow .35s}
-.card:hover{transform:translateY(-8px);border-color:var(--c1);box-shadow:0 30px 60px -30px var(--c1)}
-.card .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 25%,transparent),color-mix(in srgb,var(--c2) 25%,transparent))}
-.card h3{margin:22px 0 8px;font-size:22px}.card p{color:var(--muted)}
-.split{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
-.visual{aspect-ratio:4/5;border-radius:30px;background:linear-gradient(160deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:120px;position:relative;overflow:hidden}
-.visual:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 50%)}
-.list{list-style:none;margin-top:10px}.list li{padding:16px 0;border-bottom:1px solid var(--line);font-size:18px;display:flex;gap:14px}
-.list li:before{content:"✓";color:var(--c1);font-weight:800}
-.contact{margin:0 6vw 110px;border-radius:36px;padding:80px 6vw;text-align:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;position:relative;overflow:hidden}
-.contact h2{margin:0 auto 18px}.contact .big{font-size:clamp(28px,5vw,50px);font-weight:800;text-decoration:none;color:#fff}
-.contact p{opacity:.9;margin-top:12px}
-footer{text-align:center;padding:36px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;display:none;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:50px;padding:15px 22px;font-weight:700;text-decoration:none;box-shadow:0 14px 30px -8px var(--c2)}
-.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.on{opacity:1;transform:none}
-@media(max-width:800px){nav .links a:not(.call){display:none}.split{grid-template-columns:1fr}.visual{aspect-ratio:16/10;font-size:90px}.fab{display:block}section{padding:80px 6vw}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.note{font-size:13px;padding:9px 6vw;border-bottom:1px solid var(--rule);color:var(--soft)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 6vw}
+nav b{font:var(--hw) 20px/1.1 var(--hf);letter-spacing:var(--track);text-transform:var(--case)}
+.pill{display:inline-block;background:var(--accent);color:var(--onaccent);text-decoration:none;font-weight:600;font-size:16px;padding:13px 22px;border-radius:999px;white-space:nowrap}
+.pill.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hero{padding:9vh 6vw 10vh;max-width:1400px}
+h1{font:var(--hw) clamp(58px,11vw,170px)/.92 var(--hf);letter-spacing:var(--track);text-transform:var(--case);max-width:14ch;overflow-wrap:anywhere}
+h1 .w{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(.35em)}}
+.hero p{font-size:clamp(20px,2.4vw,27px);max-width:30ch;margin-top:34px;color:var(--soft)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.facts div{padding:26px 6vw 26px 0;margin-left:6vw}
+.facts div+div{border-left:1px solid var(--rule);padding-left:3vw;margin-left:0}
+.facts small{display:block;font-size:14px;color:var(--soft)}
+.facts strong{font-weight:600;font-size:19px}
+section{padding:120px 6vw}
+h2{font:var(--hw) clamp(36px,5vw,64px)/1 var(--hf);letter-spacing:var(--track);text-transform:var(--case);margin-bottom:56px;max-width:16ch}
+.menu{list-style:none;max-width:1100px}
+.menu li{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:24px;padding:30px 0;border-top:1px solid var(--rule)}
+.menu li:last-child{border-bottom:1px solid var(--rule)}
+.menu h3{font:var(--hw) 26px/1.2 var(--hf);letter-spacing:var(--track);text-transform:var(--case)}
+.menu p{color:var(--soft);max-width:46ch}
+.band{background:var(--accent);color:var(--onaccent)}
+.band .say{font:var(--hw) clamp(30px,4.4vw,58px)/1.12 var(--hf);letter-spacing:var(--track);max-width:22ch}
+.band .say+p{margin-top:28px;opacity:.8;max-width:44ch}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end}
+.big{font:var(--hw) clamp(40px,6.5vw,92px)/1 var(--hf);letter-spacing:var(--track);text-decoration:none;display:inline-block;overflow-wrap:anywhere}
+.contact address{font-style:normal;color:var(--soft);font-size:20px;margin:20px 0 30px}
+footer{padding:32px 6vw 110px;font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
+.bar{position:fixed;left:0;right:0;bottom:0;display:none;background:var(--accent);color:var(--onaccent);text-align:center;padding:17px;font-weight:700;text-decoration:none;font-size:18px;z-index:9}
+@media(max-width:760px){body{font-size:17px}nav .pill{display:none}.facts{grid-template-columns:1fr}.facts div,.facts div+div{margin:0 6vw;padding:20px 0;border-left:0}.facts div+div{border-top:1px solid var(--rule)}.menu li{grid-template-columns:1fr;gap:8px}section{padding:80px 6vw}.contact{grid-template-columns:1fr}.bar{display:block}}
+@media(prefers-reduced-motion:reduce){h1 .w{animation:none}html{scroll-behavior:auto}}
 </style></head><body><div id="app"></div>
 <script>
 const S={"food": {"c1": "#e85d04", "c2": "#9d0208", "bg": "#1a0f0a", "icon": "🍽️", "tag": "Fresh food, made right here in {city}.", "cta": "See the menu", "services": [["🔥", "Made to order", "Every plate cooked fresh when you order."], ["🥡", "Takeout & pickup", "Call ahead and grab it on your way."], ["🎉", "Groups & events", "Ask us about larger orders and catering."]]}, "beauty": {"c1": "#d4a5a5", "c2": "#9a6b8f", "bg": "#1b1418", "icon": "✨", "tag": "Look and feel your best in {city}.", "cta": "Book an appointment", "services": [["💇", "Hair & styling", "Cuts, color and styling by our team."], ["💅", "Nails & care", "Relax while we take care of the details."], ["🌿", "Treatments", "Ask about treatments that fit you."]]}, "auto": {"c1": "#ffb703", "c2": "#fb8500", "bg": "#0d1117", "icon": "🔧", "tag": "Honest car service in {city}.", "cta": "Get a quote", "services": [["🛠️", "Repairs", "From small fixes to bigger jobs."], ["🚗", "Maintenance", "Keep your car running smoothly."], ["📞", "Quick quotes", "Call us and we'll tell you what it costs."]]}, "legal": {"c1": "#c9a227", "c2": "#1d3557", "bg": "#0b1320", "icon": "⚖️", "tag": "Clear advice when it matters, in {city}.", "cta": "Request a consultation", "services": [["📋", "Consultations", "Talk through your situation with us."], ["🤝", "Personal service", "You work directly with our team."], ["📍", "Local", "Based in {city}, {state}."]]}, "home": {"c1": "#2a9d8f", "c2": "#264653", "bg": "#0c1a1c", "icon": "🏠", "tag": "Find your place in {city}.", "cta": "Contact us", "services": [["🔑", "Buying", "Find the right home for you."], ["🏷️", "Selling", "Get your property in front of buyers."], ["🗺️", "Local knowledge", "We know {city} and the area."]]}, "trades": {"c1": "#f77f00", "c2": "#d62828", "bg": "#121212", "icon": "🏗️", "tag": "Quality work for homes and businesses in {city}.", "cta": "Get a free estimate", "services": [["🧰", "Repairs", "Fast help when something breaks."], ["🏠", "New projects", "Planned and done properly."], ["📞", "Free estimates", "Call us to talk about your project."]]}, "health": {"c1": "#48cae4", "c2": "#0077b6", "bg": "#06141b", "icon": "🩺", "tag": "Caring, local care in {city}.", "cta": "Book a visit", "services": [["❤️", "Check-ups", "Regular care to stay healthy."], ["🩹", "Treatment", "Help when something is wrong."], ["📅", "Easy booking", "Call us to set up a visit."]]}, "fitness": {"c1": "#80ed99", "c2": "#38a3a5", "bg": "#0b1a14", "icon": "💪", "tag": "Get stronger in {city}.", "cta": "Start today", "services": [["🏋️", "Training", "Equipment and space to train your way."], ["👥", "Community", "Train with people who push you."], ["🕒", "Flexible", "Ask about hours and memberships."]]}, "shop": {"c1": "#9b5de5", "c2": "#f15bb5", "bg": "#140f1f", "icon": "🛍️", "tag": "Your local favorite in {city}.", "cta": "Visit us", "services": [["⭐", "Selection", "Come in and see what we have."], ["🤝", "Personal help", "We help you find the right thing."], ["📍", "Local", "Right here in {city}, {state}."]]}};
 const YOU="Shirshah Safi";
+const T={ // one look per trade: [bg, ink, accent, onaccent, heading font, body font, weight, tracking, case, google fonts query]
+ food:["#F7C948","#1C1208","#B3261E","#FFF6E0","'Bricolage Grotesque'","'Bricolage Grotesque'",800,"-.035em","none","family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800"],
+ beauty:["#F4E6E4","#3B1E33","#3B1E33","#F4E6E4","'Instrument Serif'","'Figtree'",400,"-.01em","none","family=Instrument+Serif&family=Figtree:wght@400;600"],
+ auto:["#1D2023","#F1F1EE","#FFC400","#1D2023","'Barlow Condensed'","'Barlow'",700,"0","uppercase","family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600"],
+ legal:["#F2F4F7","#13233F","#13233F","#F2F4F7","'Libre Caslon Text'","'Source Sans 3'",700,"-.01em","none","family=Libre+Caslon+Text:wght@700&family=Source+Sans+3:wght@400;600"],
+ home:["#E3EADF","#1E3A2D","#1E3A2D","#E3EADF","'Young Serif'","'Manrope'",400,"-.02em","none","family=Young+Serif&family=Manrope:wght@400;600"],
+ trades:["#FFFFFF","#1A1A1A","#F2611D","#FFFFFF","'Archivo'","'Archivo'",800,"-.03em","none","family=Archivo:wght@400;600;800"],
+ health:["#EEF6F8","#0E4A5A","#0E6E84","#FFFFFF","'Nunito Sans'","'Nunito Sans'",800,"-.025em","none","family=Nunito+Sans:wght@400;600;800"],
+ fitness:["#1C3BFF","#FFFFFF","#FFFFFF","#1C3BFF","'Anton'","'Inter'",400,"0","uppercase","family=Anton&family=Inter:wght@400;600"],
+ shop:["#ECE7F8","#2A1E5C","#2A1E5C","#ECE7F8","'Space Grotesk'","'Space Grotesk'",700,"-.03em","none","family=Space+Grotesk:wght@400;600;700"]};
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const parts=location.pathname.split("/").filter(Boolean);
 const slug=parts[parts.length-1]||"";
 const base="/"+parts[0]+"/";
 function render(d){
- const st=S[d.style]||S.shop, f=t=>t.replace(/{city}/g,d.city).replace(/{state}/g,d.state);
- const h=[...slug].reduce((a,c)=>a+c.charCodeAt(0),0);
- const light=["beauty","legal","health","home"].includes(d.style)?h%3!==0:h%3===0;
- const serif=["beauty","legal","food","home"].includes(d.style);
- document.body.className=(light?"light ":"")+(serif?"serif":"");
- const r=document.documentElement.style;r.setProperty("--c1",st.c1);r.setProperty("--c2",st.c2);
- if(!light)r.setProperty("--bg",st.bg);
+ const st=S[d.style]||S.shop, t=T[d.style]||T.shop, f=x=>x.replace(/{city}/g,d.city).replace(/{state}/g,d.state);
+ const R=document.documentElement.style;
+ [["--bg",0],["--ink",1],["--accent",2],["--onaccent",3]].forEach(([k,i])=>R.setProperty(k,t[i]));
+ R.setProperty("--hf",t[4]+",Georgia,serif");R.setProperty("--bf",t[5]+",system-ui,sans-serif");
+ R.setProperty("--hw",t[6]);R.setProperty("--track",t[7]);R.setProperty("--case",t[8]);
+ const dark=["auto","fitness"].includes(d.style);
+ R.setProperty("--soft",dark?"rgba(255,255,255,.7)":"rgba(0,0,0,.62)");R.setProperty("--rule",dark?"rgba(255,255,255,.22)":"rgba(0,0,0,.16)");
+ gf.href="https://fonts.googleapis.com/css2?"+t[9]+"&display=swap";
  document.title=d.name+" | "+d.city+", "+d.state;
  const tel=d.phone?d.phone.replace(/[^0-9+]/g,""):"";
- const callHref=tel?"tel:"+tel:"mailto:"+d.email;
- const words=d.name.split(" "), last=words.pop();
- const cards=st.services.map(([i,t,x])=>`<div class="card reveal"><div class="ic">${i}</div><h3>${esc(t)}</h3><p>${esc(f(x))}</p></div>`).join("");
- app.innerHTML=`<div class="demo">✨ Free concept design for ${esc(d.name)} by ${esc(YOU)} · Just an example — any style, colors &amp; photos possible</div>
-<nav><b>${esc(d.name)}</b><div class="links"><a href="#services">Services</a><a href="#about">About</a><a class="call" href="${callHref}">${tel?"Call now":"Contact"}</a></div></nav>
-<header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="hero-in">
-<div class="tag"><i></i> Serving ${esc(d.city)}, ${esc(d.state)}</div>
-<h1>${esc(words.join(" "))} <span>${esc(last)}</span></h1><p>${esc(f(st.tag))}</p>
-<div class="btns"><a class="btn main" href="${callHref}">${esc(st.cta)} →</a><a class="btn ghost" href="#services">Learn more</a></div></div></header>
-<div class="strip reveal"><div><b>${st.icon} Local</b>Based in ${esc(d.city)}</div><div><b>📞 Easy to reach</b>${esc(d.phone||d.email)}</div><div><b>📍 Find us</b>${esc(d.address)}</div></div>
-<section id="services"><div class="eyebrow reveal">What we do</div><h2 class="reveal">Everything you need, right here in ${esc(d.city)}.</h2><div class="grid">${cards}</div></section>
-<section id="about" class="split"><div class="reveal"><div class="eyebrow">Why ${esc(d.name)}</div><h2>A local ${esc(d.kind)} you can count on.</h2>
-<ul class="list"><li>Friendly, personal service</li><li>Right here in ${esc(d.city)}, ${esc(d.state)}</li><li>Easy to reach — just call or stop by</li></ul></div>
-<div class="visual reveal">${st.icon}</div></section>
-<div class="contact reveal" id="contact"><h2>Ready when you are.</h2>${tel?`<a class="big" href="tel:${tel}">${esc(d.phone)}</a>`:`<a class="big" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`}<p>${esc(d.address)}</p></div>
-<footer>© ${esc(d.name)} · ${esc(d.city)}, ${esc(d.state)} · Concept by ${esc(YOU)}</footer>
-<a class="fab" href="${callHref}">📞 ${tel?"Call":"Contact"}</a>`;
- const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add("on")),{threshold:.12});
- document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+ const call=tel?"tel:"+tel:"mailto:"+d.email, callTxt=tel?"Call "+d.phone:"Email us";
+ const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.name+" "+d.address);
+ const h1=esc(d.name).split(" ").map((w,i)=>`<span class="w" style="animation-delay:${i*90}ms">${w}</span>`).join(" ");
+ const menu=st.services.map(([,n,x])=>`<li><h3>${esc(n)}</h3><p>${esc(f(x))}</p></li>`).join("");
+ app.innerHTML=`<div class="note">Concept design for ${esc(d.name)} by ${esc(YOU)}. This is just an example, any style, colors and photos are possible.</div>
+<nav><b>${esc(d.name)}</b><a class="pill" href="${call}">${esc(callTxt)}</a></nav>
+<header class="hero"><h1>${h1}</h1><p>${esc(f(st.tag))}</p>
+<div class="acts"><a class="pill" href="${call}">${esc(st.cta)}</a><a class="pill line" href="${maps}" target="_blank" rel="noopener">Get directions</a></div></header>
+<div class="facts"><div><small>Phone</small><strong>${esc(d.phone||d.email)}</strong></div><div><small>Address</small><strong>${esc(d.address)}</strong></div><div><small>Serving</small><strong>${esc(d.city)} and nearby</strong></div></div>
+<section><h2>What we offer</h2><ul class="menu">${menu}</ul></section>
+<section class="band"><p class="say">${esc(d.name)} is a local ${esc(d.kind)} in ${esc(d.city)}, ${esc(d.state)}.</p><p>Stop by, give us a call, or send a message. We're happy to help.</p></section>
+<section class="contact"><div><h2>Talk to us</h2><a class="big" href="${call}">${esc(d.phone||d.email)}</a></div>
+<div><address>${esc(d.address)}</address><a class="pill line" href="${maps}" target="_blank" rel="noopener">Open in Google Maps</a></div></section>
+<footer>© ${esc(d.name)}, ${esc(d.city)}, ${esc(d.state)}. Website concept by ${esc(YOU)}.</footer>
+<a class="bar" href="${call}">${esc(callTxt)}</a>`;
 }
 fetch(base+slug+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(render)
 .catch(()=>{app.innerHTML='<section><h2>Web design by '+esc(YOU)+'</h2><p>Modern websites for small businesses.</p></section>'});
